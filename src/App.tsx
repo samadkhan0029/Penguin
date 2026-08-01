@@ -119,54 +119,6 @@ const StarField = ({ count = 40, className = "" }: { count?: number; className?:
   )
 }
 
-// Section Heading Component
-const SectionHeading = ({
-  eyebrow,
-  title,
-  subtitle,
-}: {
-  eyebrow?: string
-  title: string
-  subtitle?: string
-}) => {
-  return (
-    <motion.header
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="mx-auto mb-10 max-w-2xl text-center sm:mb-14"
-    >
-      {eyebrow && (
-        <p className="mb-3 text-[0.68rem] tracking-[0.3em] text-purple-400 uppercase">
-          {eyebrow}
-        </p>
-      )}
-      <h2 className="bg-gradient-to-r from-purple-600 via-pink-500 to-indigo-500 bg-clip-text text-transparent font-serif text-3xl leading-tight font-semibold sm:text-4xl md:text-5xl">
-        {title}
-      </h2>
-      {subtitle && <p className="mt-4 text-sm text-purple-700 sm:text-base">{subtitle}</p>}
-    </motion.header>
-  )
-}
-
-// Section Component
-const Section = ({
-  id,
-  children,
-  className = "",
-}: {
-  id?: string
-  children: React.ReactNode
-  className?: string
-}) => {
-  return (
-    <section id={id} className={`relative z-10 px-5 py-20 sm:py-28 ${className}`}>
-      <div className="mx-auto w-full max-w-6xl">{children}</div>
-    </section>
-  )
-}
-
 // Hero Section
 const Hero = ({ opened, onOpen }: { opened: boolean; onOpen: () => void }) => {
   return (
